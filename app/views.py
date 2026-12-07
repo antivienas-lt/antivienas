@@ -3,7 +3,7 @@ from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout, get_user_model
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from django.http import JsonResponse, HttpResponseBadRequest, HttpResponseForbidden
+from django.http import JsonResponse, Http404, HttpResponseBadRequest, HttpResponseForbidden
 from django.db.models import Prefetch, Q, Count, Case, When
 from django.core.paginator import Paginator
 from django.contrib.auth.tokens import default_token_generator
@@ -19,6 +19,7 @@ from db.constants import Cities, Genders, Months, DAYS, YEARS, MeetingStatusEnum
 from db.services import complete_meeting
 
 from app.forms import UserProfilePictureForm, FriendSettingsForm, CreateMeetingForm, ReviewForm, RegisterForm, UploadIDForm
+from app.articles import article_files, read_article
 from app.rate_limit import ip_key
 from app.tasks import send_activation_emails, send_password_reset_emails
 from app.tasks import notify_about_id_verification_request, notify_about_invoice, notify_about_meeting_confirmed, notify_about_new_user
@@ -603,3 +604,23 @@ def ModVerifyIDFormPage(request, username):
             return redirect("mod-verify-id")
 
         return render(request, "mod/VerifyIDModForm.html", {"user": user,})
+
+
+def ArticleListPage(request):
+    articles = []
+    for path in article_files():
+        article = read_article(path)
+        if article:
+            articles.append(article)
+    articles.sort(key=lambda article: article["slug"])
+    articles.sort(key=lambda article: article["publishedAt"] or date.min, reverse=True)
+    return render(request, "ArticleList.html", {"articles": articles})
+
+
+def ArticleContentPage(request, article_slug):
+    path = next((path for path in article_files() if path.stem == article_slug), None)
+    if path is not None:
+        article = read_article(path, render_content=True)
+        if article:
+            return render(request, "ArticleContent.html", {"article": article})
+    raise Http404("Straipsnis nerastas.")
