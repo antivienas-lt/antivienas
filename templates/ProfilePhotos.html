@@ -6,70 +6,68 @@
 <meta name="robots" content="noindex, nofollow">
 {% endblock meta %}
 {% block content %}
-  <div id="modal" class="img-edit-modal">
-    <span class="close">&times;</span>
-    <img class="modal-content" id="modalImage" />
+  <div id="modal" class="img-edit-modal photo-lightbox" role="dialog" aria-modal="true" aria-label="Nuotraukos peržiūra">
+    <button type="button" class="close" aria-label="Uždaryti nuotraukos peržiūrą">&times;</button>
+    <img class="modal-content" id="modalImage" alt="">
   </div>
   {% include "components/nav.html"%}
-  <div class="profile-edit-container">
+  <main class="profile-edit-container photo-manager">
     <h1>Profilio nuotraukos</h1>
-    {% if images.count > 0 %}
-    <span class="img-edit-legend">Paaiškinimai:</span>
-    <ul class="edit-img-ul">
-      {% if images.count > 1 %}
-      <li>⭐ - padaryti nuotrauką kaip pagrindinę.</li>
-      {% endif %}
-      <li>❌ - ištrinti nuotrauką.</li>
-    </ul>
-    {% endif %}
+    <div class="photo-guide">
+      <p>Pagrindinė nuotrauka naudojama kaip jūsų profilio atvaizdas. Paspauskite nuotrauką, jei norite ją padidinti.</p>
+      <span class="photo-count">{{ images|length }} iš 6</span>
+    </div>
     {% for field in form %}
       {% for error in field.errors %}
-        <p class="error">{{ error }}</p>
+        <p class="error-message">{{ error }}</p>
       {% endfor %}
     {% endfor %}
     {% for error in form.non_field_errors %}
-        <p class="error">{{ error }}</p>
+        <p class="error-message">{{ error }}</p>
     {% endfor %}
     {% if images %}
-    <div class="user-images-edit">
+    <ul class="photo-grid" role="list">
       {% for pic in images %}
-        <div class="image-shell">
-          <form class="delete-img-form" action="" method="post">
+        <li class="photo-card{% if pic.is_avatar %} photo-card-primary{% endif %}">
+          <button type="button" class="photo-preview" aria-label="Padidinti {{ forloop.counter }} nuotrauką" aria-haspopup="dialog">
+            <img src="{{ pic.image.url }}" class="miniature-img" alt="Profilio nuotrauka {{ forloop.counter }}" loading="lazy">
+          </button>
+          <form class="photo-actions" action="" method="post">
             {% csrf_token %}
-            <input type="hidden" name="action" value="delete">
             <input type="hidden" name="img-id" value="{{ pic.pk }}">
-            <button type="submit">❌</button>
+            {% if pic.is_avatar %}
+              <span class="photo-primary-label">Pagrindinė</span>
+            {% else %}
+              <button type="submit" class="photo-make-primary" name="action" value="set-avatar"
+                      aria-label="Nustatyti {{ forloop.counter }} nuotrauką kaip pagrindinę">Nustatyti kaip pagrindinę</button>
+            {% endif %}
+            <button type="submit" class="photo-delete" name="action" value="delete"
+                    aria-label="Ištrinti {{ forloop.counter }} nuotrauką">Ištrinti</button>
           </form>
-          {% if not pic.is_avatar %}
-          <form class="set-avatar-form" action="" method="post">
-            {% csrf_token %}
-            <input type="hidden" name="action" value="set-avatar">
-            <input type="hidden" name="img-id" value="{{ pic.pk }}">
-            <button type="submit">⭐</button>
-          </form>
-          {% endif %}
-          <img src="{{ pic.image.url }}" class="{% if pic.is_avatar %}selected-avatar{% endif %} miniature-img" alt="">
-        </div>
+        </li>
       {% endfor %}
-    </div>
+    </ul>
     <script src='{% static "js/img-view-modal.js" %}'></script>
     {% else %}
-    <p>Neturite įkeltų nuotraukų.</p>
+    <p class="photo-empty">Neturite įkeltų nuotraukų.</p>
     {% endif %}
 
 
-{% if images.count < 6 %}
-<form id="upload-form" action="" enctype="multipart/form-data"
-      class="profile-edit-form" method="POST">
-  {% csrf_token %}
-  <input type="hidden" name="action" value="upload">
-  <input id="img-uploader" type="file" hidden
-         name="image" accept="image/*">
-  <button id="upload-btn" type="button" class="save-edit-btn">
-    Įkelti nuotrauką
-  </button>
-</form>
+    {% if images.count < 6 %}
+      <form id="upload-form" action="" enctype="multipart/form-data"
+            class="profile-edit-form" method="POST">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="upload">
+        <input id="img-uploader" type="file" hidden
+               name="image" accept="image/*">
+        <button id="upload-btn" type="button" class="save-edit-btn">
+          Įkelti nuotrauką
+        </button>
+      </form>
+    {% endif %}
+  </main>
 
+{% if images.count < 6 %}
 <!-- Crop modal -->
 <div id="crop-modal" class="crop-modal" hidden>
   <div class="crop-modal-content">

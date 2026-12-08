@@ -8,10 +8,14 @@
 
 {% block content %}
   {% include "components/nav.html"%}
-  <div style="padding: 0px 20px; display: block; margin: 0 auto; max-width: 600px; width: 100%;">
-    <h1>Verify ID</h1>
+  <main class="site-frame">
+    <header class="site-heading"><h1>Tapatybės patvirtinimas</h1></header>
+    <ul class="moderation-links">
     {% for user in users %}
-    <a href="{% url 'mod-verify-id-form' user.username %}" target="_blank" style="padding: 20px; border: 1px solid gray; width: 100%; display: block; margin: 20px auto;" class="link-item">{{user.username}}</a>
+      <li><a href="{% url 'mod-verify-id-form' user.username %}" target="_blank" rel="noopener">{{ user.username }} <span aria-hidden="true">↗</span></a></li>
+    {% empty %}
+      <li class="site-panel">Nėra laukiančių prašymų.</li>
     {% endfor %}
-  </div>
+    </ul>
+  </main>
 {% endblock content %}

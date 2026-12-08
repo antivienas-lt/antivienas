@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="shortcut icon" href="{% static 'icons/favicon.ico' %}" type="image/x-icon">
   <link rel="stylesheet" href="{% static 'style.css' %}">
+  <link rel="stylesheet" href="{% static 'site-ui.css' %}">
   <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -29,7 +30,14 @@
   {% block content %}{% endblock %}
 
   <footer>
-    <p>antivienas.lt</p>
+    <div class="site-footer">
+      <a class="site-footer-brand" href="{% url 'index' %}">antivienas.lt</a>
+      <nav aria-label="Poraštė">
+        <a href="{% url 'about-links' %}">Informacija</a>
+        <a href="{% url 'rules' %}">Taisyklės</a>
+        <a href="{% url 'privacy-policy' %}">Privatumo politika</a>
+      </nav>
+    </div>
   </footer>
 
   <div id="cookie-banner" class="cookie-banner" aria-label="Slapukų pasirinkimas">
@@ -69,16 +77,16 @@
       pointer-events: auto;
       width: 100%;
       max-width: 1000px;
-      background: #111827;
-      color: #fff;
+      background: #fff;
+      color: var(--black);
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 14px 40px rgb(28 30 33 / .15);
+      border: 1px solid var(--site-line);
     }
     .cookie-banner__body { display: flex; flex-direction: column; gap: 10px; }
     .cookie-banner__title { margin: 0; font-size: 18px; font-weight: 700; }
-    .cookie-banner__text { margin: 0; font-size: 13px; line-height: 1.55; color: rgba(255, 255, 255, 0.95); }
+    .cookie-banner__text { margin: 0; font-size: 13px; line-height: 1.55; color: var(--site-muted); }
     .cookie-banner__actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
     .cookie-btn {
       border: 0;
@@ -90,10 +98,10 @@
     }
     .cookie-btn:hover { opacity: 0.95; }
     .cookie-btn:active { transform: translateY(1px); }
-    .cookie-btn--primary { background: #fff; color: #111827; font-weight: 700; }
-    .cookie-btn--secondary { background: #374151; color: #fff; font-weight: 600; }
+    .cookie-btn--primary { background: var(--site-accent); color: #fff; font-weight: 700; }
+    .cookie-btn--secondary { background: var(--site-tint); color: var(--site-accent); font-weight: 600; }
     .cookie-banner__footer { margin: 2px 0 0; font-size: 13px; }
-    .cookie-banner__link { color: var(--pink); text-decoration: underline; }
+    .cookie-banner__link { color: var(--site-accent); text-decoration: underline; }
     .cookie-banner__link:hover { text-decoration: none; }
     @media (max-width: 480px) {
       .cookie-banner__content { padding: 16px; border-radius: 14px; }

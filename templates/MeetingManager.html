@@ -6,13 +6,13 @@
 {% endblock meta %}
 {% block content %}
   {% include "components/nav.html"%}
-  <div class="content">
-    <div class="meeting-manager">
+  <main class="site-frame">
+    <header class="meeting-manager site-heading">
       <h1>Susitikimai</h1>
       {% if not meetings %}
         <p>Šiuo metu neturite aktyvių susitikimų.</p>
       {% endif %}
-    </div>
+    </header>
     <div id="meetingConfirmModal" class="meeting-modal">
         <div class="meeting-modal-content">
             <span class="meeting-modal-close">&times;</span>
@@ -32,11 +32,11 @@
             </div>
 
             <div class="meeting-modal-actions">
-                <button type="button" id="cancelModal" class="btn-secondary">
+                <button type="button" id="cancelModal" class="site-primary meeting-action-secondary">
                     Grįžti
                 </button>
 
-                <button type="button" id="confirmModal" class="btn-primary">
+                <button type="button" id="confirmModal" class="site-primary">
                     Patvirtinti
                 </button>
             </div>
@@ -45,7 +45,7 @@
       {% for meeting in meetings %}
         {% include "components/meeting-card.html" %}
       {% endfor %}
-    </div>
+  </main>
     <script>
       document.addEventListener("DOMContentLoaded", function () {
 
@@ -64,6 +64,7 @@
 
       let activeForm = null;
       let activeAction = null;
+      let actionButton = null;
 
       // Intercept all meeting forms
       document.querySelectorAll(".meeting-manager-form-confirm").forEach(form => {
@@ -72,8 +73,10 @@
               e.preventDefault();
 
               activeForm = form;
+              actionButton = e.submitter;
 
               activeAction = form.querySelector('input[name="action"]').value;
+              confirmModal.classList.toggle("meeting-action-danger", activeAction === "decline");
 
               declineReason.value = "";
 
@@ -99,6 +102,7 @@
               }
 
               modal.classList.add("modal-active");
+              cancelModal.focus();
           });
 
       });
@@ -135,6 +139,8 @@
           modal.classList.remove("modal-active");
           activeForm = null;
           activeAction = null;
+          actionButton?.focus();
+          actionButton = null;
       }
 
       cancelModal.addEventListener("click", closeMeetingModal);

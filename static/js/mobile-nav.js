@@ -1,35 +1,25 @@
 
-const burgerClose = document.getElementById("BurgerCloseSVG");
-const burger = document.getElementById("BurgerSVG");
-const nav_links = document.getElementById("NavLinks");
+const mobileMenuButton = document.querySelector('.mobile-nav-btn');
+const mobileMenuLinks = document.getElementById('NavLinks');
 
-function toggleNav() {
-  burger.classList.toggle("burger-hidden");
-  burgerClose.classList.toggle("burger-hidden");
-  console.log(nav_links.style.display);
-
-  if (nav_links.style.display == ""){
-    nav_links.style.display = "flex";
-  } 
-  else{
-    nav_links.style.display = ""
-  }
+function setMobileMenu(open) {
+    mobileMenuButton.setAttribute('aria-expanded', String(open));
+    mobileMenuLinks.classList.toggle('is-open', open);
 }
 
-// Open / Close when burger is clicked
-burger.addEventListener("click", toggleNav);
-burgerClose.addEventListener("click", toggleNav);
+mobileMenuButton.addEventListener('click', () => {
+    setMobileMenu(mobileMenuButton.getAttribute('aria-expanded') === 'false');
+});
 
-document.addEventListener("click", function (event) {
-  const isClickInsideNav = nav_links.contains(event.target);
-  const isClickOnBurger = burger.contains(event.target);
-  const isClickOnClose = burgerClose.contains(event.target);
+document.addEventListener('click', (event) => {
+    if (!mobileMenuButton.contains(event.target) && !mobileMenuLinks.contains(event.target)) {
+        setMobileMenu(false);
+    }
+});
 
-  const navIsOpen = nav_links.style.display === "flex";
-
-  if (navIsOpen && !isClickInsideNav && !isClickOnBurger && !isClickOnClose) {
-    nav_links.style.display = "";
-    burgerClose.classList.add("burger-hidden");
-    burger.classList.remove("burger-hidden");
-  }
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobileMenuButton.getAttribute('aria-expanded') === 'true') {
+        setMobileMenu(false);
+        mobileMenuButton.focus();
+    }
 });

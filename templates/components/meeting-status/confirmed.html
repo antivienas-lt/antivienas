@@ -1,13 +1,16 @@
 <div class="user-actions">
   {% if request.user == meeting.user %}
   <div class="info-block">
-    <strong class="meeting-status" style="background-color: lightgreen;">PATVIRTINTA</strong>
+    <strong class="meeting-status meeting-status-positive">PATVIRTINTA</strong>
     <p><span class="block-title">Susitikimas patvirtintas. Nepamirškite, pradžioje susitikimo, pasakyti draugui susitikimo kodą ir susimokėti.</span></p>
-    <div class="meeting-conf-code-shell"><br><span class="block-title">Patvirtinimo kodas: <strong class="meeting-conf-code">{{meeting.confirmation_code}}</strong></span></div>
+    <dl class="meeting-conf-code-shell">
+      <dt>Patvirtinimo kodas</dt>
+      <dd class="meeting-conf-code">{{ meeting.confirmation_code }}</dd>
+    </dl>
   </div>
   {% elif request.user == meeting.friend %}
   <div class="info-block">
-    <strong class="meeting-status" style="background-color: lightgreen;">PATVIRTINTA</strong>
+    <strong class="meeting-status meeting-status-positive">PATVIRTINTA</strong>
     <p><span class="block-title">Susitikimas patvirtintas. Pradžioje, paprašykite kliento patvirtinimo kodo, ir mokesčio už jūsų paslaugas.</span></p>
   </div>
   <div class="complete-action-block">
@@ -16,10 +19,10 @@
       <input type="hidden" name="action" value="complete">
       <input type="hidden" name="meeting-id" value="{{meeting.pk}}">
       <div class="form-field-input form-field-tight">
-        <label for="">Kodas</label>
-        <input type="text" name="confirmation-code">
+        <label for="meeting-code-{{ meeting.pk }}">Kodas</label>
+        <input type="text" name="confirmation-code" id="meeting-code-{{ meeting.pk }}">
       </div>
-      <button type="submit" class="btn-link">PATVIRTINTI</button>
+      <button type="submit" class="site-primary">Patvirtinti</button>
     </form>
   </div>
   {% endif %}

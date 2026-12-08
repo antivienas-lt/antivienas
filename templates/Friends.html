@@ -20,51 +20,55 @@
 
 {% block content %}
   {% include "components/nav.html"%}
-<div class="friend-search-component">
+  <main class="site-frame friend-directory">
+    <header class="site-heading">
+      <h1>Samdomi draugai Lietuvoje</h1>
+      <a class="site-text-link" href="{% url 'how-to' %}">Kaip tai veikia? <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="friend-search-component">
       <form action="{% url "index" %}" method="get" class="friend-search-form">
         <div class="friend-filter-container">
-          <p>Filtruoti:</p>
+          <label for="cityFilter">Miestas</label>
           <select name="city" id="cityFilter" class="friend-select-search-field" onchange="this.form.submit()">
-            <option value="">Miestas</option>
-            <option value="" disabled>——————</option>
+            <option value="">Visa Lietuva</option>
             {% for c in cities %}
               <option value="{{ c.value }}" {% if request.GET.city == c.value %}selected{% endif %}>{{ c.label }}</option>
             {% endfor %}
           </select>
+          <label for="genderFilter">Lytis</label>
           <select name="gender" id="genderFilter" class="friend-select-search-field" onchange="this.form.submit()">
-            <option value="">Lytis</option>
-            <option value="" disabled>——————</option>
+            <option value="">Nenurodyta</option>
             {% for c in genders %}
               <option value="{{ c.value }}" {% if request.GET.gender == c.value %}selected{% endif %}>{{ c.label }}</option>
             {% endfor %}
           </select>
-        {% if clear_flag %}
-          <a href="{% url 'index' %}">Nuimti filtrus</a>
-        {% endif %}
+          {% if clear_flag %}
+            <a href="{% url 'index' %}">Nuimti filtrus</a>
+          {% endif %}
         </div>
       </form>
-</div>
-  <div class="content" id="friendList">
-    {% if friends %}
-      {% for friend in friends %}
-        {% include "components/friend-card.html" with friend=friend %}
-      {% endfor %}
-      {% if page_obj.has_other_pages %}
-        <nav class="pagination">
-          {% if page_obj.has_previous %}
-              <a href="?{% if request.GET.city %}city={{ request.GET.city }}&{% endif %}{% if request.GET.gender %}gender={{ request.GET.gender }}&{% endif %}page={{ page_obj.previous_page_number }}">←</a>
-          {% endif %}
-          <p>{{ page_obj.number }}/{{ page_obj.paginator.num_pages }}</p>
-          {% if page_obj.has_next %}
-              <a href="?{% if request.GET.city %}city={{ request.GET.city }}&{% endif %}{% if request.GET.gender %}gender={{ request.GET.gender }}&{% endif %}page={{ page_obj.next_page_number }}">→</a>
-          {% endif %}
-        </ul>
-      </nav>
-    {% endif %}
-    {% else %}
-    <div class="friends-not-found">
-      <p>Draugų neradome. Jeigu norite anuliuoti paieškos kriterijus, <a class="login-link" href="{% url 'index' %}">spauskite čia</a></p>
     </div>
-    {% endif %}
-  </div>
+    <div id="friendList">
+      {% if friends %}
+        {% for friend in friends %}
+          {% include "components/friend-card.html" with friend=friend %}
+        {% endfor %}
+        {% if page_obj.has_other_pages %}
+          <nav class="pagination" aria-label="Draugų sąrašo puslapiai">
+            {% if page_obj.has_previous %}
+              <a aria-label="Ankstesnis puslapis" href="?{% if request.GET.city %}city={{ request.GET.city }}&amp;{% endif %}{% if request.GET.gender %}gender={{ request.GET.gender }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">←</a>
+            {% endif %}
+            <p>{{ page_obj.number }}/{{ page_obj.paginator.num_pages }}</p>
+            {% if page_obj.has_next %}
+              <a aria-label="Kitas puslapis" href="?{% if request.GET.city %}city={{ request.GET.city }}&amp;{% endif %}{% if request.GET.gender %}gender={{ request.GET.gender }}&amp;{% endif %}page={{ page_obj.next_page_number }}">→</a>
+            {% endif %}
+          </nav>
+        {% endif %}
+      {% else %}
+        <div class="friends-not-found">
+          <p>Draugų neradome. Jeigu norite anuliuoti paieškos kriterijus, <a class="login-link" href="{% url 'index' %}">spauskite čia</a></p>
+        </div>
+      {% endif %}
+    </div>
+  </main>
 {% endblock content %}

@@ -9,7 +9,8 @@
 
 {% block content %}
   {% include "components/nav.html"%}
-  <div class="content">
+  <main class="site-frame site-chat" aria-labelledby="chat-title">
+    <header class="site-heading"><h1 id="chat-title">Pokalbis</h1></header>
     <div class="chat-container" id="chat-messages">
       <div class="chat-rules">
         <div class="message-container">
@@ -59,5 +60,5 @@
       </div>
       {% endfor %}
     </div>
-  </div>
+  </main>
 {% endblock content %}

@@ -8,28 +8,31 @@
 
 {% block content %}
   {% include "components/nav.html"%}
-<div style="padding: 20px; max-width: 600px; margin: auto;">
-    <form action="" method="post" style="width: 100%;">
+  <main class="site-frame moderation-review">
+    <header class="site-heading"><h1>{{ user.username }}</h1></header>
+    <form class="site-panel" action="" method="post">
         {% csrf_token %}
         <input type="hidden" name="username" value="{{user.username}}">
         <input type="hidden" name="action" value="approve">
-        <div class="form-field-input" style="max-width: 300px;">
-            <input type="text" name="id_full_name" required>
+        <div class="form-field-input">
+            <label for="review-full-name">Vardas ir pavardė</label>
+            <input type="text" id="review-full-name" name="id_full_name" required>
         </div>
-        <div class="form-field-input" style="max-width: 300px;">
-            <input type="date" name="birthdate" value="{{user.birthdate|date:'Y-m-d'}}" disabled>
+        <div class="form-field-input">
+            <label for="review-birthdate">Gimimo data</label>
+            <input type="date" id="review-birthdate" name="birthdate" value="{{user.birthdate|date:'Y-m-d'}}" disabled>
         </div>
-        <button type="submit" class="btn-link" style="width: 100%;padding: 10px;margin: 20px auto;">Patvirtinti</button>
+        <button type="submit" class="site-primary">Patvirtinti</button>
     </form>
-    <img style="width: 100%; max-width: 500px; display: block;" src="{{user.id_image.url}}" alt="">
+    <img src="{{user.id_image.url}}" alt="Tapatybės dokumento nuotrauka">
     {% for pic in user.pics %}
-        <img style="width: 100%; max-width: 500px; display: block; margin-top: 20px;" src="{{pic.image.url}}" alt="">
+        <img src="{{pic.image.url}}" alt="Profilio nuotrauka" loading="lazy">
     {% endfor %}
-    <form action="" method="post" style="width: 100%;">
+    <form class="site-panel" action="" method="post">
         {% csrf_token %}
         <input type="hidden" name="username" value="{{user.username}}">
         <input type="hidden" name="action" value="deny">
-        <button type="submit" class="btn-link" style="width: 100%;padding: 10px;margin: 20px auto;">Atšaukti</button>
+        <button type="submit" class="btn-link">Atšaukti</button>
     </form>
-  </div>
+  </main>
 {% endblock content %}

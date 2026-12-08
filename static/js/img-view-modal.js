@@ -4,11 +4,13 @@ const modalImage = document.getElementById("modalImage");
 const miniatures = Array.from(document.querySelectorAll(".miniature-img, .how-to-img"));
 
 let currentIndex = 0;
+let previewTrigger = null;
 
-function openImage(index) {
-    currentIndex = index;
-    modalImage.src = miniatures[currentIndex].src;
+function openImage(index, trigger) {
+    previewTrigger = trigger;
+    showImage(index);
     modal.style.display = "flex";
+    if (previewTrigger) closeBtn.focus();
 }
 
 function showImage(index) {
@@ -23,10 +25,12 @@ function showImage(index) {
 
     currentIndex = index;
     modalImage.src = miniatures[currentIndex].src;
+    modalImage.alt = miniatures[currentIndex].alt;
 }
 
 function closeModal() {
     modal.style.display = "none";
+    if (previewTrigger) previewTrigger.focus();
 }
 
 closeBtn.addEventListener("click", closeModal);
@@ -40,8 +44,9 @@ modal.addEventListener("click", (e) => {
 
 // Open miniature
 miniatures.forEach((element, index) => {
-    element.addEventListener("click", () => {
-        openImage(index);
+    const preview = element.closest(".photo-preview");
+    (preview || element).addEventListener("click", () => {
+        openImage(index, preview);
     });
 });
 
@@ -53,6 +58,10 @@ document.addEventListener("keydown", (e) => {
     }
 
     switch (e.key) {
+        case "Tab":
+            if (previewTrigger) e.preventDefault();
+            break;
+
         case "Escape":
             closeModal();
             break;

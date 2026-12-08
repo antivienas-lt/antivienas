@@ -19,7 +19,7 @@
 {% endblock meta %} 
 {% block content %}
   {% include "components/nav.html"%}
-  <div class="content">
+  <main class="site-frame profile-page">
     {% if profile == request.user %}
     <div class="profile-nav-shell">
       <div id="avatarDropdown">
@@ -52,17 +52,13 @@
             {% endif %}
             {{ profile.get_city_display }}</span>
           {% include "components/verification-badge.html" with id_is_verified=profile.id_is_verified %}
-          <h2 class="full-name">{{profile.username}}</h2>
+          <h1 class="full-name">{{profile.username}}</h1>
           {% if profile.is_accepting_meetings %}
           <div class="price-part">
             <p class="price"><strong>{{profile.revenue_per_hour}}</strong></p>
             <span class="price-fax">€/val.</span>
           </div>
-          <div class="meetup-btn">
-          <a href="{% url 'new-meeting' profile.username %}">
-            <button type="submit">Susitikti</button>
-          </a>
-          </div>
+          <a class="site-primary" href="{% url 'new-meeting' profile.username %}">Susitikti</a>
           {% endif %}
         </div>
       </div>
@@ -148,5 +144,5 @@
         </div>
       </div>
     </div>
-  </div>
+  </main>
 {% endblock content %}

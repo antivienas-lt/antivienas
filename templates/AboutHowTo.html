@@ -19,49 +19,65 @@
 
 
 {% block info_content %}
-  <header class="info-guide-heading">
-    <h1>Kaip tai veikia?</h1>
-    <a class="info-action" href="{% url 'index' %}">Peržiūrėti draugus <span aria-hidden="true">→</span></a>
+  <header class="info-guide-heading info-guide-feature">
+    <div>
+      <h1>Kaip tai veikia?</h1>
+      <a class="info-action" href="{% url 'index' %}">Peržiūrėti draugus <span aria-hidden="true">→</span></a>
+    </div>
+    <img src="{% static 'assets/how-to-gallery.webp' %}" width="1536" height="1024" alt="Du žmonės kartu apžiūri paveikslą galerijoje">
   </header>
+  <section class="info-activities" aria-labelledby="activity-heading">
+    <h2 id="activity-heading">Ką galima nuveikti kartu?</h2>
+    <p>Su samdomu draugu galite susitarti dėl įvairių platoniškų veiklų. Štai kelios idėjos, nuo kurių galite pradėti.</p>
+    <ul class="info-activity-list" role="list">
+      <li><span aria-hidden="true">☕</span> Kava ir pokalbiai</li>
+      <li><span aria-hidden="true">🚶</span> Pasivaikščiojimai</li>
+      <li><span aria-hidden="true">🎬</span> Kinas</li>
+      <li><span aria-hidden="true">🎵</span> Koncertai</li>
+      <li><span aria-hidden="true">🏛️</span> Muziejai ir parodos</li>
+      <li><span aria-hidden="true">🏀</span> Sportas</li>
+      <li><span aria-hidden="true">🎲</span> Stalo žaidimai</li>
+      <li><span aria-hidden="true">🥾</span> Žygiai</li>
+      <li><span aria-hidden="true">🚲</span> Dviračiai</li>
+      <li><span aria-hidden="true">🗺️</span> Miesto pažinimas</li>
+      <li><span aria-hidden="true">🍳</span> Maisto gaminimas</li>
+      <li><span aria-hidden="true">📷</span> Fotografija</li>
+      <li><span aria-hidden="true">🎨</span> Kūrybinės dirbtuvės</li>
+      <li><span aria-hidden="true">🍽️</span> Vakarienė</li>
+      <li><span aria-hidden="true">💬</span> Virtualūs pokalbiai</li>
+      <li><span aria-hidden="true">📚</span> Kalbų praktika</li>
+    </ul>
+  </section>
   <div class="info-steps">
     <details open>
       <summary><h2>1. Siunčiate pakvietimą susitikti</h2></summary>
-      <div class="info-step-body info-step-with-media">
-        <p>Paspaudus mygtuką "Susitikti" prie draugo kortelės arba profilyje, galėsite išsiųsti pakvietimą draugui susitikti.</p>
-        <video class="info-phone-media" src="{% static 'assets/training_video.mp4' %}" width="470" height="836" controls playsinline preload="metadata" aria-label="Kaip išsiųsti pakvietimą susitikti"></video>
+      <div class="info-step-body">
+        <p>Paspaudus mygtuką "Susitikti" prie draugo kortelės arba profilyje.</p>
       </div>
     </details>
     <details open>
       <summary><h2>2. Draugas patvirtina kvietimą</h2></summary>
       <div class="info-step-body">
-        <p>Draugas peržiūri ir patvirtina jūsų pakvietimą. Susitikimų valdymo puslapyje, galėsite matyti statuso pasikeitimą:</p>
-        {% static 'assets/training_one.png' as screenshot %}
-        <a class="info-guide-image" href="{{ screenshot }}" aria-label="Padidinti susitikimo kortelės nuotrauką">
-          <img src="{{ screenshot }}" width="934" height="434" alt="Susitikimo kortelė su pakvietimo būsena" loading="lazy">
-        </a>
-        <p>Po patvirtinimo, galite susirašyti ir susipažinti su draugu, paspaudę mygtuką "Bendrauti" (susitikimo kortelėje, po draugo nuotrauka).</p>
+        <p>Draugas peržiūri ir patvirtina jūsų pakvietimą.</p>
+        <p>Po patvirtinimo, galėsite bendrauti su draugu.</p>
       </div>
     </details>
     <details open>
       <summary><h2>3. Susitinkate</h2></summary>
       <div class="info-step-body">
-        <p>Susitikimo vietą ir laiką galite peržiūrėti susitikimo kortelėje.</p>
         <p>Susitikimo pradžioje:</p>
         <ul>
           <li>Sumokate draugui už paslaugą</li>
           <li>Pateikiate patvirtinimo kodą (jį rasite susitikimo kortelėje)</li>
         </ul>
-        <p>Norėdami mokėti už paslaugą pavedimu, prieš tai galite susitarti su draugu.</p>
         <p>Už neįvykusius susitikimus, mokėti nieko nereikia.</p>
       </div>
     </details>
     <details open>
       <summary><h2>4. Po susitikimo</h2></summary>
       <div class="info-step-body">
-        <p>Galite palikti anoniminį atsiliepimą. Šią funkciją rasite draugo kortelėje, po susitikimo. Jūsų dalinimasis patirtimi padės draugams tapti geresniems.</p>
+        <p>Galite palikti anoniminį atsiliepimą.</p>
       </div>
     </details>
   </div>
 {% endblock info_content %}
-
-{% block info_media %}{% include "components/info-image-dialog.html" %}{% endblock %}

@@ -26,11 +26,11 @@
         {% csrf_token %}
         <div class="form-field-input">
           <label for="email">El. paštas</label>
-          <input type="email" name="email" id="" value="{{email}}">
+          <input type="email" name="email" id="email" autocomplete="email" value="{{email}}">
         </div>
         <div class="form-field-input">
           <label for="password">Slaptažodis</label>
-          <input type="password" name="password" id="">
+          <input type="password" name="password" id="password" autocomplete="current-password">
           <p class="note">Pamiršote slaptažodį? <a href="{% url 'reset-password-link' %}" class="login-link">Spauskite čia</a></p>
         </div>
         <button type="submit" class="login-btn">Prisijungti</button>

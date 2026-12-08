@@ -7,12 +7,10 @@
 
 {% block content %}
   {% include "components/nav.html"%}
-  <div class="info-container">
-    <a class="link-item" href="{% url 'mod-verify-id' %}">
-        <p>Verify ID</p>
-    </a>
-    <a class="link-item" href="#">
-        <p>TODO: Meeting Chat Mod dash</p>
-    </a>
-  </div>
+  <main class="site-frame">
+    <header class="site-heading"><h1>Moderavimas</h1></header>
+    <ul class="moderation-links">
+      <li><a href="{% url 'mod-verify-id' %}">Tapatybės patvirtinimas <span aria-hidden="true">→</span></a></li>
+    </ul>
+  </main>
 {% endblock content %}

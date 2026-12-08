@@ -8,7 +8,8 @@
 
 {% block content %}
   {% include "components/nav.html"%}
-  <div class="content">
+  <main class="site-frame site-chat" aria-labelledby="chat-title">
+    <header class="site-heading"><h1 id="chat-title">Pokalbis</h1></header>
     <div class="chat-container" id="chat-messages">
       <div class="chat-rules">
         <div class="message-container">
@@ -61,11 +62,11 @@
 
     {% if meeting.status == meetingStatusEnum.CONFIRMED %}
     <div class="msg-input-container">
-      <input type="text" name="" id="msg" placeholder="rašyti žinutę...">
+      <input type="text" name="" id="msg" placeholder="Rašyti žinutę…" aria-label="Žinutė">
       <button class="btn-link" id="SendMsg" onclick="sendMessage();">Siųsti</button>
     </div>
     {% endif %}
-  </div>
+  </main>
 
 {% if meeting.status == meetingStatusEnum.CONFIRMED %}
 <script>
