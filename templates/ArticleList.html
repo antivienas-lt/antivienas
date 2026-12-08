@@ -1,39 +1,36 @@
-{% extends "components/base.html" %}
+{% extends "components/info-page.html" %}
 
 {% block meta %}
 <title>Straipsniai | antivienas.lt</title>
 {% endblock meta %}
 
-{% block content %}
-  {% include "components/nav.html" %}
-  <main class="article-list-container">
+{% block info_content %}
+  <header class="info-guide-heading">
     <h1>Straipsniai</h1>
-    {% if articles %}
-      <ol class="article-list">
-        {% for article in articles %}
-          <li class="article-card">
-            <a class="article-link" href="{% url 'article' article.slug %}">
-              {% if article.image %}
-                <img class="article-list-image" src="{{ article.image }}" alt="{{ article.imageAlt }}" loading="lazy">
-              {% endif %}
-              <div class="article-list-content">
-                <div>
-                  <h2 class="article-list-title">{{ article.title }}</h2>
-                  {% if article.description %}<p>{{ article.description }}</p>{% endif %}
+  </header>
+  {% if articles %}
+    <ol class="article-list">
+      {% for article in articles %}
+        <li class="article-card">
+          <a class="article-link" href="{% url 'article' article.slug %}">
+            {% if article.image %}
+              <img class="article-list-image" src="{{ article.image }}" alt="{{ article.imageAlt }}" loading="lazy">
+            {% endif %}
+            <div class="article-list-content">
+              <h2 class="article-list-title">{{ article.title }}</h2>
+              {% if article.description %}<p>{{ article.description }}</p>{% endif %}
+              {% if article.publishedAt or article.readingMinutes %}
+                <div class="article-list-meta">
+                  {% if article.publishedAt %}<time datetime="{{ article.publishedAt|date:'Y-m-d' }}">{{ article.publishedAt|date:'Y-m-d' }}</time>{% endif %}
+                  {% if article.readingMinutes %}<span>{{ article.readingMinutes }} min.</span>{% endif %}
                 </div>
-                {% if article.publishedAt or article.readingMinutes %}
-                  <div class="article-list-meta">
-                    {% if article.publishedAt %}<time datetime="{{ article.publishedAt|date:'Y-m-d' }}">{{ article.publishedAt|date:'Y-m-d' }}</time>{% endif %}
-                    {% if article.readingMinutes %}<span>{{ article.readingMinutes }} min.</span>{% endif %}
-                  </div>
-                {% endif %}
-              </div>
-            </a>
-          </li>
-        {% endfor %}
-      </ol>
-    {% else %}
-      <p class="article-list-empty">Kol kas straipsnių nėra.</p>
-    {% endif %}
-  </main>
-{% endblock content %}
+              {% endif %}
+            </div>
+          </a>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p class="info-prose article-list-empty">Kol kas straipsnių nėra.</p>
+  {% endif %}
+{% endblock info_content %}

@@ -1,4 +1,4 @@
-{% extends "components/base.html"%}
+{% extends "components/info-page.html" %}
 
 {% block meta %}
 <title>Privatumo politika</title>
@@ -14,9 +14,13 @@
 {% endblock meta %}
 
 
-{% block content %}
-  {% include "components/nav.html"%}
-  <div class="content">
-    <div class="privacy-policy-container">{{ privacy_policy_html }}</div>
-  </div>
-{% endblock content %}
+{% block info_sidebar %}
+  <details class="info-contents">
+    <summary>Privatumo politikos turinys</summary>
+    <nav aria-label="Privatumo politikos skyriai">{{ privacy_policy_toc }}</nav>
+  </details>
+{% endblock info_sidebar %}
+
+{% block info_content %}
+  <article class="info-prose">{{ privacy_policy_html }}</article>
+{% endblock info_content %}

@@ -1,4 +1,4 @@
-{% extends "components/base.html"%}
+{% extends "components/info-page.html" %}
 
 {% block meta %}
 <title>Informacinės nuorodos</title>
@@ -14,26 +14,55 @@
 {% endblock meta %}
 
 
-{% block content %}
-  {% include "components/nav.html"%}
-  <div class="info-container">
-    <a class="link-item" href="{% url 'how-to' %}">
-        <p>Kaip tai veikia?</p>
-    </a>
-    <a class="link-item" href="{% url 'become-friend' %}">
-        <p>Tapk draugu</p>
-    </a>
-    <a class="link-item" href="{% url 'articles' %}">
-        <p>Straipsniai</p>
-    </a>
-    <a class="link-item" href="{% url 'about-us'%}">
-        <p>Apie antivienas.lt</p>
-    </a>
-    <a class="link-item" href="{% url 'rules' %}">
-        <p>Taisyklės</p>
-    </a>
-    <a class="link-item" href="{% url 'privacy-policy' %}">
-        <p>Privatumo politika</p>
-    </a>
-  </div>
-{% endblock content %}
+{% block info_layout_variant %} info-layout-hub{% endblock %}
+{% block info_navigation %}{% endblock %}
+
+{% block info_content %}
+  <header class="info-guide-heading">
+    <h1>Informacija</h1>
+  </header>
+  <ul class="info-directory">
+    <li>
+      <a href="{% url 'how-to' %}">
+        <h2>Kaip tai veikia?</h2>
+        <p>Kaip išsiųsti kvietimą, susitikti ir palikti atsiliepimą.</p>
+        <span aria-hidden="true">→</span>
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'become-friend' %}">
+        <h2>Tapk draugu</h2>
+        <p>Kaip įjungti draugo profilį ir priimti kvietimus susitikti.</p>
+        <span aria-hidden="true">→</span>
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'articles' %}">
+        <h2>Straipsniai</h2>
+        <p>Apie draugystę, bendravimą ir naujas pažintis.</p>
+        <span aria-hidden="true">→</span>
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'about-us' %}">
+        <h2>Apie antivienas.lt</h2>
+        <p>Apie platformą ir atsakymai į dažniausiai užduodamus klausimus.</p>
+        <span aria-hidden="true">→</span>
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'rules' %}">
+        <h2>Taisyklės</h2>
+        <p>Naudojimosi platforma ir elgesio per susitikimus taisyklės.</p>
+        <span aria-hidden="true">→</span>
+      </a>
+    </li>
+    <li>
+      <a href="{% url 'privacy-policy' %}">
+        <h2>Privatumo politika</h2>
+        <p>Kaip tvarkome asmens duomenis ir kokias teises turite.</p>
+        <span aria-hidden="true">→</span>
+      </a>
+    </li>
+  </ul>
+{% endblock info_content %}

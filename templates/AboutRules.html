@@ -1,4 +1,4 @@
-{% extends "components/base.html"%}
+{% extends "components/info-page.html" %}
 
 {% block meta %}
 <title>Taisyklės</title>
@@ -14,9 +14,6 @@
 {% endblock meta %}
 
 
-{% block content %}
-  {% include "components/nav.html"%}
-  <div class="content">
-    <div class="rules-container">{{ rules_html }}</div>
-  </div>
-{% endblock content %}
+{% block info_content %}
+  <article class="info-prose info-rules">{{ rules_html }}</article>
+{% endblock info_content %}

@@ -1,30 +1,29 @@
-{% extends "components/base.html" %}
+{% extends "components/info-page.html" %}
 
 {% block meta %}
 <title>{{ article.title }} | antivienas.lt</title>
 {% if article.description %}<meta name="description" content="{{ article.description }}">{% endif %}
 {% endblock meta %}
 
-{% block content %}
-  {% include "components/nav.html" %}
-  <main class="article-page">
-    <a class="article-back" href="{% url 'articles' %}">← Visi straipsniai</a>
-    <article>
-      <header class="article-header">
-        <h1>{{ article.title }}</h1>
-        {% if article.description %}<p>{{ article.description }}</p>{% endif %}
-        {% if article.author or article.publishedAt or article.readingMinutes %}
-          <div class="article-list-meta">
-            {% if article.author %}<span>{{ article.author }}</span>{% endif %}
-            {% if article.publishedAt %}<time datetime="{{ article.publishedAt|date:'Y-m-d' }}">{{ article.publishedAt|date:'Y-m-d' }}</time>{% endif %}
-            {% if article.readingMinutes %}<span>{{ article.readingMinutes }} min.</span>{% endif %}
-          </div>
-        {% endif %}
-      </header>
+{% block info_content %}
+  <article>
+    <header class="info-guide-heading article-header">
+      <a class="article-back" href="{% url 'articles' %}"><span aria-hidden="true">←</span> Visi straipsniai</a>
+      <h1>{{ article.title }}</h1>
+      {% if article.description %}<p>{{ article.description }}</p>{% endif %}
+      {% if article.author or article.publishedAt or article.readingMinutes %}
+        <div class="article-list-meta">
+          {% if article.author %}<span>{{ article.author }}</span>{% endif %}
+          {% if article.publishedAt %}<time datetime="{{ article.publishedAt|date:'Y-m-d' }}">{{ article.publishedAt|date:'Y-m-d' }}</time>{% endif %}
+          {% if article.readingMinutes %}<span>{{ article.readingMinutes }} min.</span>{% endif %}
+        </div>
+      {% endif %}
+    </header>
+    <div class="info-prose article-reading">
       {% if article.image %}
         <img class="article-cover" src="{{ article.image }}" alt="{{ article.imageAlt }}">
       {% endif %}
       <div class="article-body">{{ article.html }}</div>
-    </article>
-  </main>
-{% endblock content %}
+    </div>
+  </article>
+{% endblock info_content %}

@@ -1,0 +1,33 @@
+{% extends "components/base.html" %}
+
+{% block content %}
+  {% include "components/nav.html" %}
+  <div class="info-layout{% block info_layout_variant %}{% endblock %}">
+    {% block info_navigation %}
+    <aside class="info-sidebar">
+      <nav class="info-section-nav" aria-label="Informaciniai puslapiai">
+        <a class="info-section-home" href="{% url 'about-links' %}">Informacija <span aria-hidden="true">↗</span></a>
+        {% url 'how-to' as how_to_url %}
+        {% url 'become-friend' as become_friend_url %}
+        {% url 'articles' as articles_url %}
+        {% url 'about-us' as about_url %}
+        {% url 'rules' as rules_url %}
+        {% url 'privacy-policy' as privacy_url %}
+        <ul>
+          <li><a href="{{ how_to_url }}"{% if request.path == how_to_url %} aria-current="page"{% endif %}>Kaip tai veikia?</a></li>
+          <li><a href="{{ become_friend_url }}"{% if request.path == become_friend_url %} aria-current="page"{% endif %}>Tapk draugu</a></li>
+          <li><a href="{{ articles_url }}"{% if request.path == articles_url %} aria-current="page"{% elif request.resolver_match.url_name == 'article' %} aria-current="location"{% endif %}>Straipsniai</a></li>
+          <li><a href="{{ about_url }}"{% if request.path == about_url %} aria-current="page"{% endif %}>Apie mus</a></li>
+          <li><a href="{{ rules_url }}"{% if request.path == rules_url %} aria-current="page"{% endif %}>Taisyklės</a></li>
+          <li><a href="{{ privacy_url }}"{% if request.path == privacy_url %} aria-current="page"{% endif %}>Privatumo politika</a></li>
+        </ul>
+      </nav>
+      {% block info_sidebar %}{% endblock %}
+    </aside>
+    {% endblock info_navigation %}
+    <main class="info-main">
+      {% block info_content %}{% endblock %}
+    </main>
+  </div>
+  {% block info_media %}{% endblock %}
+{% endblock content %}

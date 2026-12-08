@@ -1,4 +1,4 @@
-{% extends "components/base.html"%}
+{% extends "components/info-page.html" %}
 {% load static %}
 
 {% block meta %}
@@ -18,47 +18,66 @@
 {% endblock meta %}
 
 
-{% block content %}
-  {% include "components/nav.html"%}
-  <div class="content">
-    <div class="faq-container">
-      <h1>Tapk draugu</h1>
-      <p>Samdomi draugai uždirba pinigus iš bendravimo ir susitikimų. Štai kaip juo tapti:</p>
-      <details open>
+{% block info_content %}
+  <header class="info-guide-heading">
+    <h1>Tapk draugu</h1>
+    <p>Samdomi draugai uždirba pinigus iš bendravimo ir susitikimų. Štai kaip juo tapti:</p>
+    {% if request.user.is_authenticated %}
+      <a class="info-action" href="{% url 'friend-settings' %}">Draugų nustatymai <span aria-hidden="true">→</span></a>
+    {% else %}
+      <a class="info-action" href="{% url 'register' %}">Susikurti paskyrą <span aria-hidden="true">→</span></a>
+      {% url 'friend-settings' as settings_url %}
+      <a class="info-secondary-action" href="{% url 'login' %}?next={{ settings_url|urlencode }}">Prisijungti</a>
+    {% endif %}
+  </header>
+  <div class="info-steps">
+    <details open>
       <summary><h2>1. Draugų nustatymai</h2></summary>
-      <p>Norėdami tapti draugu, savo profilyje, nueikite į "Draugų nustatymai".</p>
-      <img src="{% static 'assets/friend_training.png' %}" class="how-to-img phone-img" alt="">
-      <p>Pažymėkite "Tapti draugu".</p>
-      <p>Dabar jūsų profilis bus viešai matomas pagrindiniame puslapyje, ir žmonės galės jus kviesti susitikti.</p>
-      </details>
-
-      <details open>
+      <div class="info-step-body info-step-with-media">
+        <div>
+          <p>Norėdami tapti draugu, savo profilyje, nueikite į "Draugų nustatymai".</p>
+          <p>Pažymėkite "Tapti draugu".</p>
+          <p>Dabar jūsų profilis bus viešai matomas pagrindiniame puslapyje, ir žmonės galės jus kviesti susitikti.</p>
+        </div>
+        {% static 'assets/friend_training.png' as screenshot %}
+        <a class="info-guide-image info-phone-media" href="{{ screenshot }}" aria-label="Padidinti draugų nustatymų nuotrauką">
+          <img src="{{ screenshot }}" width="422" height="611" alt="Profilio draugų nustatymai" loading="lazy">
+        </a>
+      </div>
+    </details>
+    <details open>
       <summary><h2>2. Gavus pakvietimą susitikti</h2></summary>
-      <p>Peržiūrėkite pakvietimą. Galite jį priimti arba atšaukti.</p>
-      <img src="{% static 'assets/friend_training_two.png' %}" class="how-to-img phone-img" alt="">
-      <p>Po patvirtinimo, galite susirašyti ir susipažinti su užsakovu, paspaudę mygtuką "Bendrauti" (susitikimo kortelėje, po užsakovo nuotrauka).</p>
-      </details>
-
-      <details open>
+      <div class="info-step-body info-step-with-media">
+        <div>
+          <p>Peržiūrėkite pakvietimą. Galite jį priimti arba atšaukti.</p>
+          <p>Po patvirtinimo, galite susirašyti ir susipažinti su užsakovu, paspaudę mygtuką "Bendrauti" (susitikimo kortelėje, po užsakovo nuotrauka).</p>
+        </div>
+        {% static 'assets/friend_training_two.png' as screenshot %}
+        <a class="info-guide-image info-phone-media" href="{{ screenshot }}" aria-label="Padidinti pakvietimo nuotrauką">
+          <img src="{{ screenshot }}" width="417" height="657" alt="Pakvietimo susitikti valdymas" loading="lazy">
+        </a>
+      </div>
+    </details>
+    <details open>
       <summary><h2>3. Susitikimo metu</h2></summary>
-      <p>Susitikimo vietą ir laiką galite peržiūrėti susitikimo kortelėje.</p>
-      <p>Susitikimo pradžioje:</p>
-      <ul>
-        <li>Paimate užmokestį iš užsakovo</li>
-        <li>Paprašote patvirtinimo kodo</li>
-      </ul>
-      <p>Norėdami už paslaugą gauti pinigus pavedimu, prieš tai galite susitarti su užsakovu.</p>
-      </details>
-      <details open>
+      <div class="info-step-body">
+        <p>Susitikimo vietą ir laiką galite peržiūrėti susitikimo kortelėje.</p>
+        <p>Susitikimo pradžioje:</p>
+        <ul>
+          <li>Paimate užmokestį iš užsakovo</li>
+          <li>Paprašote patvirtinimo kodo</li>
+        </ul>
+        <p>Norėdami už paslaugą gauti pinigus pavedimu, prieš tai galite susitarti su užsakovu.</p>
+      </div>
+    </details>
+    <details open>
       <summary><h2>4. Po susitikimo</h2></summary>
-      <p>Platformos administracija jums atsiųs platformos mokesčio sąskaitą, kurią reikės apmokėti.</p>
-      <p>Už nepavykusius susitikimus, mokėti nieko nereikia.</p>
-      </details>
-    </div>
+      <div class="info-step-body">
+        <p>Platformos administracija jums atsiųs platformos mokesčio sąskaitą, kurią reikės apmokėti.</p>
+        <p>Už nepavykusius susitikimus, mokėti nieko nereikia.</p>
+      </div>
+    </details>
   </div>
-  <div id="modal" class="img-edit-modal">
-    <span class="close">&times;</span>
-    <img class="modal-content" id="modalImage" />
-  </div>
-  <script src="{% static 'js/img-view-modal.js' %}"></script>
-{% endblock content %}
+{% endblock info_content %}
+
+{% block info_media %}{% include "components/info-image-dialog.html" %}{% endblock %}

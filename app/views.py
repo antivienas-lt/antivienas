@@ -30,6 +30,7 @@ from datetime import timedelta
 from dateutil.relativedelta import relativedelta
 from pathlib import Path
 import markdown
+from markdown.extensions.toc import TocExtension, slugify_unicode
 
 User = get_user_model()
 
@@ -482,10 +483,14 @@ def PrivacyPolicyPage(request):
     with open(md_path, "r", encoding="utf-8") as f:
         md_text = f.read()
 
-    html = markdown.markdown(md_text, extensions=["extra", "nl2br"])
-    
+    renderer = markdown.Markdown(extensions=[
+        "extra", "nl2br", TocExtension(toc_depth="2-2", slugify=slugify_unicode),
+    ])
+    html = renderer.convert(md_text)
+
     return render(request, "PrivacyPolicy.html", {
         "privacy_policy_html": mark_safe(html),
+        "privacy_policy_toc": mark_safe(renderer.toc),
     })
 
 def HowToPage(request):

@@ -1,4 +1,4 @@
-{% extends "components/base.html"%}
+{% extends "components/info-page.html" %}
 {% load static %}
 
 {% block meta %}
@@ -18,44 +18,50 @@
 {% endblock meta %}
 
 
-{% block content %}
-  {% include "components/nav.html"%}
-  <div class="content">
-    <div class="faq-container">
-      <h1>Kaip tai veikia?</h1>
-      <details open>
+{% block info_content %}
+  <header class="info-guide-heading">
+    <h1>Kaip tai veikia?</h1>
+    <a class="info-action" href="{% url 'index' %}">Peržiūrėti draugus <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="info-steps">
+    <details open>
       <summary><h2>1. Siunčiate pakvietimą susitikti</h2></summary>
-      <p>Paspaudus mygtuką "Susitikti" prie draugo kortelės arba profilyje, galėsite išsiųsti pakvietimą draugui susitikti.</p>
-      <video src="{% static 'assets/training_video.mp4' %}" controls autoplay muted alt="">
-      </details>
-
-      <details open>
+      <div class="info-step-body info-step-with-media">
+        <p>Paspaudus mygtuką "Susitikti" prie draugo kortelės arba profilyje, galėsite išsiųsti pakvietimą draugui susitikti.</p>
+        <video class="info-phone-media" src="{% static 'assets/training_video.mp4' %}" width="470" height="836" controls playsinline preload="metadata" aria-label="Kaip išsiųsti pakvietimą susitikti"></video>
+      </div>
+    </details>
+    <details open>
       <summary><h2>2. Draugas patvirtina kvietimą</h2></summary>
-      <p>Draugas peržiūri ir patvirtina jūsų pakvietimą. Susitikimų valdymo puslapyje, galėsite matyti statuso pasikeitimą:</p>
-      <img src="{% static 'assets/training_one.png' %}" class="how-to-img wide-img" alt="">
-      <p>Po patvirtinimo, galite susirašyti ir susipažinti su draugu, paspaudę mygtuką "Bendrauti" (susitikimo kortelėje, po draugo nuotrauka).</p>
-      </details>
-
-      <details open>
+      <div class="info-step-body">
+        <p>Draugas peržiūri ir patvirtina jūsų pakvietimą. Susitikimų valdymo puslapyje, galėsite matyti statuso pasikeitimą:</p>
+        {% static 'assets/training_one.png' as screenshot %}
+        <a class="info-guide-image" href="{{ screenshot }}" aria-label="Padidinti susitikimo kortelės nuotrauką">
+          <img src="{{ screenshot }}" width="934" height="434" alt="Susitikimo kortelė su pakvietimo būsena" loading="lazy">
+        </a>
+        <p>Po patvirtinimo, galite susirašyti ir susipažinti su draugu, paspaudę mygtuką "Bendrauti" (susitikimo kortelėje, po draugo nuotrauka).</p>
+      </div>
+    </details>
+    <details open>
       <summary><h2>3. Susitinkate</h2></summary>
-      <p>Susitikimo vietą ir laiką galite peržiūrėti susitikimo kortelėje.</p>
-      <p>Susitikimo pradžioje:</p>
-      <ul>
-        <li>Sumokate draugui už paslaugą</li>
-        <li>Pateikiate patvirtinimo kodą (jį rasite susitikimo kortelėje)</li>
-      </ul>
-      <p>Norėdami mokėti už paslaugą pavedimu, prieš tai galite susitarti su draugu.</p>
-      <p>Už neįvykusius susitikimus, mokėti nieko nereikia.</p>
-      </details>
-      <details open>
+      <div class="info-step-body">
+        <p>Susitikimo vietą ir laiką galite peržiūrėti susitikimo kortelėje.</p>
+        <p>Susitikimo pradžioje:</p>
+        <ul>
+          <li>Sumokate draugui už paslaugą</li>
+          <li>Pateikiate patvirtinimo kodą (jį rasite susitikimo kortelėje)</li>
+        </ul>
+        <p>Norėdami mokėti už paslaugą pavedimu, prieš tai galite susitarti su draugu.</p>
+        <p>Už neįvykusius susitikimus, mokėti nieko nereikia.</p>
+      </div>
+    </details>
+    <details open>
       <summary><h2>4. Po susitikimo</h2></summary>
-      <p>Galite palikti anoniminį atsiliepimą. Šią funkciją rasite draugo kortelėje, po susitikimo. Jūsų dalinimasis patirtimi padės draugams tapti geresniems.</p>
-      </details>
-    </div>
+      <div class="info-step-body">
+        <p>Galite palikti anoniminį atsiliepimą. Šią funkciją rasite draugo kortelėje, po susitikimo. Jūsų dalinimasis patirtimi padės draugams tapti geresniems.</p>
+      </div>
+    </details>
   </div>
-  <div id="modal" class="img-edit-modal">
-    <span class="close">&times;</span>
-    <img class="modal-content" id="modalImage" />
-  </div>
-  <script src="{% static 'js/img-view-modal.js' %}"></script>
-{% endblock content %}
+{% endblock info_content %}
+
+{% block info_media %}{% include "components/info-image-dialog.html" %}{% endblock %}
