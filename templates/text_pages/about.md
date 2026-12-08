@@ -6,10 +6,6 @@ Tikime, kad ateityje, kai dirbtinis intelektas perims vis daugiau užduočių, �
 
 Jeigu turite bet kokių klausimų ar pasiūlymų, kaip galėtume tapti geresni, parašykite mums į elektroninį paštą: **[av@antivienas.lt](mailto:av@antivienas.lt)**
 
-## Samdomi draugai - kas tai?
-
-Tai žmonės, kuriems mokama už bendravimą, draugiją ar kartu leidžiamą laiką. Šis reiškinys tarptautiniu mastu vadinamas *Rent-a-Friend*. Tokia paslauga leidžia žmogui susirasti kompanioną konkrečiai veiklai ar pokalbiui, net jei tuo metu jis neturi su kuo praleisti laisvalaikio.
-
 ## Dažniausiai užduodami klausimai (DUK)
 
 <details open>
